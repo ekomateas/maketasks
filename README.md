@@ -38,6 +38,7 @@ python3 maketasks.py [options]
 |--------|-------------|
 | `--overwrite` | Overwrite `tasks.md` instead of appending |
 | `--no-blank-lines` | Do not insert blank lines between tasks |
+| `--group-months` | Insert blank line to group tasks by month |
 | `--help` | Show help message and exit |
 
 ---
@@ -72,7 +73,7 @@ Nested lines belong to the most recent root task:
 Each task is written to `tasks.md` as:
 
 ```
-- YYYY-MM-DD filename data
+- YYYY-MM-DD data [[filename]]
     <nested lines>
 ```
 
