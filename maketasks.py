@@ -15,6 +15,9 @@ Options
     --overwrite
         Overwrite tasks.md instead of appending to it.
 
+    --group-months      
+        Insert blank line to group tasks by month.
+
     --no-blank-lines
         Do not insert blank lines between task entries.
 
@@ -54,7 +57,7 @@ Output format
 -------------
 Each record is written to tasks.md in the form:
 
-    - YYYY-MM-DD filename data
+    - YYYY-MM-DD data [[filename]]
         <nested lines>
 
 Where:
@@ -151,6 +154,7 @@ Usage:
 Options:
     --overwrite         Overwrite tasks.md instead of appending.
     --no-blank-lines    Do not insert blank lines between tasks.
+    --group-months      Insert blank line to group tasks by month.
     --help              Show this help message and exit.
 """)
     sys.exit(0)
@@ -188,8 +192,14 @@ def main():
             out.write("\n")
 
         out.write("## Tasks\n")
+        prev_record = None
         for r in all_records:
-            out.write(f"- {r['date']} {r['filename']} {r['data']}\n")
+            if (prev_record is not None 
+                and "--group-months" in sys.argv 
+                and prev_record['date'][5:7] != r['date'][5:7]):
+                out.write("\n")
+            
+            out.write(f"- {r['date']} {r['data']} [[{r['filename']}]]\n")
 
             for nested in r["nested"]:
                 out.write(nested + "\n")
@@ -197,7 +207,15 @@ def main():
             if "--no-blank-lines" not in sys.argv:
                 out.write("\n")
 
+            prev_record = r
+
 
 if __name__ == "__main__":
+    in_vscode = os.environ.get("TERM_PROGRAM") == "vscode"
+    in_debugger = "debugpy" in sys.modules
+    if in_vscode or in_debugger and len(sys.argv) == 1:
+        sys.argv.extend(["--overwrite", "--group-months", "--no-blank-lines"])
+        print ("Running in vscode with options --overwrite --group-months --no-blank-lines")
+
     main()
     print("OK")

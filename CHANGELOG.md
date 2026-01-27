@@ -22,3 +22,8 @@ All notable changes to this project will be documented here.
 - Date validation and warnings.
 - Chronological sorting.
 - Deterministic output format.
+
+## [1.0.1] - 2026-01-27
+### Added
+- Option --group-months      
+- Running in vscode detetection
